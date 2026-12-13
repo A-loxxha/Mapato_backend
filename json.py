@@ -33,3 +33,19 @@ def load_data():
         customers.append(Customer(data["id"], data["name"], data["phone"]))
     for data in Data["products"]:
         products.append(Product(data["id"], data["name"], data["price"], data["stock"]))
+
+    customer_by_id = {}
+    for customer in customers:
+        customer_by_id[customer.id] = customer
+    product_by_id = {}
+    for product in products:
+        product_by_id[product.id] = product
+
+    for d in data["orders"]:
+        order = Order(d["id"], customer_by_id[d["customer_id"]], d["date"])
+        for item in d["items"]:
+            product = product_by_id[item["product_id"]]
+            order.items.append(OrderItem(product, item["quantity"], item["price"]))
+        orders.append(order)
+
+    return customers, products, orders
