@@ -41,6 +41,3 @@ class Product:
         self.price = price
         self.stock = stock
 
-        @property
-        def id(self):
-            return self.id
