@@ -9,7 +9,11 @@ def save():
     save_data(customers,products, orders)
 
 def ask_number(prompt, option=int):
+    while True:
+        try:
             return option(input(prompt))
+        except ValueError:
+            print("Please enter a number")
 
 def find(items, item_id):
         for item in items:
@@ -41,7 +45,7 @@ def update_customer():
             customer.phone = input("New phone: ")
             save()
         except ValueError as error:
-            customer.name, customer.phone = old_name, old_phone     # undo
+            customer.name, customer.phone = old_name, old_phone
             print("  Invalid:", error)
 
 
