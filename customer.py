@@ -34,4 +34,8 @@ class Customer:
             return total
 
         def to_dictionary(self):
-            return{"id":self.id, "name": self.name, "phone_number": self.phon_number}
+            return{
+                "id":self.id, 
+                "name": self.name, 
+                "phone_number": self.phon_number
+            }

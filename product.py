@@ -28,4 +28,9 @@ class Product:
             raise ValueError("Invalid stock")
 
     def to_dictionary(self):
-        return{ "id": self.id, "name": self.name, "price" : self.price, "stock": self.stock}
+        return{ 
+            "id": self.id, 
+            "name": self.name, 
+            "price" : self.price, 
+            "stock": self.stock
+        }
