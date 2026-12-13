@@ -20,11 +20,27 @@ class Customer:
             self._name = value.strip()
 
         @property
-        def phone(self):
-            return self._phone
+        def phone_number(self):
+            return self._phone_number
 
         @phone.setter
         def phone(self, value):
             self._phone = value.strip()
 
-        
+        @property
+        def total_spent(self):
+            return sum(order.amount for order in self.orders)
+
+        def to_dict(self):
+            return{"customer_id": self._id, "name":self._name, "phone_number": self.phone_number}
+
+class Product:
+    def __init__(self,product_id, name, price, stock):
+        self._id = product_id
+        self.name= name
+        self.price = price
+        self.stock = stock
+
+        @property
+        def id(self):
+            return self.id
