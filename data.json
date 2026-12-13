@@ -1,0 +1,18 @@
+{
+  "customers": [
+    {
+      "id": 1,
+      "name": "Kush",
+      "phone": "0115511759"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Sweets",
+      "price": 10.0,
+      "stock": 20
+    }
+  ],
+  "orders": []
+}

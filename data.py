@@ -31,8 +31,8 @@ def load_data():
     try:
         with open(FILE) as file:
             data = json.load(file)
-    except FileNotFoundError:
-        return customers, products, orders        # first run: nothing saved yet
+    except (FileNotFoundError, json.JSONDecodeError):
+        return customers, products, orders
 
     for d in data["customers"]:
         customers.append(Customer(d["id"], d["name"], d["phone"]))
