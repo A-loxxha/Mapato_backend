@@ -2,8 +2,13 @@
   "customers": [
     {
       "id": 1,
-      "name": "Kush",
-      "phone": "0115511759"
+      "name": "Charles",
+      "phone": "0111111111"
+    },
+    {
+      "id": 2,
+      "name": "Winnie",
+      "phone": "0700000000"
     }
   ],
   "products": [
@@ -11,8 +16,22 @@
       "id": 1,
       "name": "Sweets",
       "price": 10.0,
-      "stock": 20
+      "stock": 5
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "id": 1,
+      "date": "2026-12-13 20:54",
+      "customer_id": 1,
+      "items": [
+        {
+          "product_id": 1,
+          "name": "Sweets",
+          "quantity": 5,
+          "price": 10.0
+        }
+      ]
+    }
+  ]
 }

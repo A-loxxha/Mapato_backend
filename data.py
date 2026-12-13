@@ -1,4 +1,3 @@
-"""Saving to and loading from data.json"""
 import json
 
 from customer import Customer
@@ -23,7 +22,6 @@ def save_data(customers, products, orders):
 
 
 def load_data():
-    """Return three lists: customers, products, orders."""
     customers = []
     products = []
     orders = []
@@ -34,12 +32,11 @@ def load_data():
     except (FileNotFoundError, json.JSONDecodeError):
         return customers, products, orders
 
-    for d in data["customers"]:
-        customers.append(Customer(d["id"], d["name"], d["phone"]))
-    for d in data["products"]:
-        products.append(Product(d["id"], d["name"], d["price"], d["stock"]))
+    for info in data["customers"]:
+        customers.append(Customer(info["id"], info["name"], info["phone"]))
+    for info in data["products"]:
+        products.append(Product(info["id"], info["name"], info["price"], info["stock"]))
 
-    # Orders only saved ids, so we look the real objects up again
     customer_by_id = {}
     for customer in customers:
         customer_by_id[customer.id] = customer
@@ -47,9 +44,9 @@ def load_data():
     for product in products:
         product_by_id[product.id] = product
 
-    for d in data["orders"]:
-        order = Order(d["id"], customer_by_id[d["customer_id"]], d["date"])
-        for item in d["items"]:
+    for info in data["orders"]:
+        order = Order(info["id"], customer_by_id[info["customer_id"]], info["date"])
+        for item in info["items"]:
             product = product_by_id[item["product_id"]]
             order.items.append(OrderItem(product, item["quantity"], item["price"]))
         orders.append(order)

@@ -12,7 +12,7 @@ def ask_number(prompt, option=int):
             return option(input(prompt))
 
 def find(item, item_id):
-        for item in items:
+        for item in item:
                 if item.id ==item_id:
                     return item
                 else:
@@ -27,8 +27,8 @@ def add_customer():
 
 
 def view_customers():
-    for c in customers:
-        print(f"  {c.id}. {c.name} | {c.phone} | orders: {len(c.orders)} | spent: Ksh {c.total_spent():.2f}")
+    for cst in customers:
+        print(f"  {cst.id}. {cst.name} | {cst.phone} | orders: {len(cst.orders)} | spent: Ksh {cst.total_spent()}")
 
 
 def update_customer():
@@ -48,7 +48,7 @@ def update_customer():
 def add_product():
     try:
         products.append(Product(len(products) + 1, input("Product name: "),
-                                ask_number("Price: ", float), ask_number("Stock: ")))
+        ask_number("Price: ", float), ask_number("Stock: ")))
         save()
     except ValueError as error:
         print("  Invalid:", error)
@@ -56,7 +56,7 @@ def add_product():
 
 def view_products():
     for p in products:
-        print(f"  {p.id}. {p.name} | Ksh {p.price:.2f} | stock: {p.stock}")
+        print(f"  {p.id}. {p.name} | Ksh {p.price} | stock: {p.stock}2f")
 
 
 def create_order():
@@ -76,29 +76,29 @@ def create_order():
                 except ValueError as error:
                     print("  Invalid:", error)
         if len(order.items) == 0:
-            customer.orders.remove(order)               # nothing added, drop it
+            customer.orders.remove(order)
             print("  Order cancelled")
         else:
             orders.append(order)
             save()
-            print(f"  Order {order.id} created: Ksh {order.total():.2f}")
+            print(f"Order {order.id} created: Ksh {order.total()}")
 
 
 def view_orders():
-    for o in orders:
-        print(f"  Order {o.id} | {o.date} | {o.customer.name} | Ksh {o.total():.2f}")
-        for item in o.items:
-            print(f"      {item.quantity} x {item.product.name} @ Ksh {item.price:.2f}")
+    for ord in orders:
+        print(f"Order {ord.id} | {ord.date} | {ord.customer.name} | Ksh {ord.total()}")
+        for item in ord.items:
+            print(f"{item.quantity} x {item.product.name} @Ksh{item.price}")
 
 
 MENU = {
-    "1": ("Add customer", add_customer),
-    "2": ("View customers", view_customers),
-    "3": ("Update customer", update_customer),
-    "4": ("Add product", add_product),
-    "5": ("View products", view_products),
-    "6": ("Create order", create_order),
-    "7": ("View orders", view_orders),
+    "1": ("Add Customer", add_customer),
+    "2": ("View Customers", view_customers),
+    "3": ("Update Customer", update_customer),
+    "4": ("Add Product", add_product),
+    "5": ("View Products", view_products),
+    "6": ("Create Order", create_order),
+    "7": ("View Orders", view_orders),
 }
 
 
