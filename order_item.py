@@ -1,6 +1,5 @@
 class OrderItem:
-    def __init__(self, product_id, product, quantity, price):
-        self.product_id = product_id
+    def __init__(self, product, quantity, price):
         self.product = product
         self.quantity = quantity
         self.price = price
@@ -10,10 +9,8 @@ class OrderItem:
 
     def to_dictionary(self):
         return {
-            "product_id": self.product_id,
-            "name" : self.name, 
-            "quantity": self.quantity, 
-            "price" : self.price
+            "product_id": self.product.id,
+            "name": self.product.name,
+            "quantity": self.quantity,
+            "price": self.price,
         }
-
-    

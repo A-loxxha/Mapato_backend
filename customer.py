@@ -1,41 +1,34 @@
 class Customer:
-    def __init__(self, customer_id, name, phone_number):
+    def __init__(self, customer_id, name, phone):
         self.id = customer_id
         self.name = name
-        self.phone_number = phone_number
+        self.phone = phone
         self.orders = []
 
-        @property
-        def name(self):
-            return self._name
-        
-        @name.setter
-        def name(self, value):
-            if value.strip() != "":
-                self._name = value.strip()
-            else:
-                raise ValueError("Name is empty")
+    @property
+    def name(self):
+        return self._name
 
-        @property
-        def phone(self):
-            return self._phone
+    @name.setter
+    def name(self, value):
+        if value.strip() != "":
+            self._name = value.strip()
+        else:
+            raise ValueError("Name is empty")
 
-        @phone.setter
-        def phone(self, value):
-            if value.isdigit() and 7 <= len(value) <=15:
-                self._phone = value
-            else:
-                raise ValueError("Phone number invalid")
+    @property
+    def phone(self):
+        return self._phone
 
-        def total_spent(self):
-            total = 0
-            for order in self.orders:
-                total += order.total()
-            return total
+    @phone.setter
+    def phone(self, value):
+        if value.isdigit() and 7 <= len(value) <= 15:
+            self._phone = value
+        else:
+            raise ValueError("Phone number invalid")
 
-        def to_dictionary(self):
-            return{
-                "id":self.id, 
-                "name": self.name, 
-                "phone_number": self.phon_number
-            }
+    def total_spent(self):
+        return sum(order.total() for order in self.orders)
+
+    def to_dictionary(self):
+        return {"id": self.id, "name": self.name, "phone": self.phone}
