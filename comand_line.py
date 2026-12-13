@@ -11,8 +11,8 @@ def save():
 def ask_number(prompt, option=int):
             return option(input(prompt))
 
-def find(item, item_id):
-        for item in item:
+def find(items, item_id):
+        for item in items:
                 if item.id ==item_id:
                     return item
                 else:
@@ -56,7 +56,7 @@ def add_product():
 
 def view_products():
     for p in products:
-        print(f"  {p.id}. {p.name} | Ksh {p.price} | stock: {p.stock}2f")
+        print(f"{p.id}. {p.name}|Ksh{p.price}|stock:{p.stock}")
 
 
 def create_order():
