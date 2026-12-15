@@ -1,0 +1,19 @@
+This here is Mapato ERP for small shops that one can use to manage customers and products, create multiple otem orders and everything can be saved in a Json File
+
+Features:
+
+1. Adding, viewing and updating customers
+2. Adding and Viewing products
+3. Creating orders with several products
+4. Data saved automaticaly
+
+How to run the app: 
+To run the app do python3 app.py on your terminal
+
+-For One to many relationship: its between Customer and Order
+
+-For Many to Many relationship, its between Order and Product
+
+-Inheritance: Order inherits from Transaction
+
+How data is saved: Each class has a to_dictionary method that stores respective objects into a dictionary

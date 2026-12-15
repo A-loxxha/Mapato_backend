@@ -27,12 +27,12 @@ def add_customer():
         customers.append(Customer(len(customers) + 1, input("Name: "), input("Phone: ")))
         save()
     except ValueError as error:
-        print("  Invalid:", error)
+        print("Invalid:", error)
 
 
 def view_customers():
     for cst in customers:
-        print(f"  {cst.id}. {cst.name} | {cst.phone} | orders: {len(cst.orders)} | spent: Ksh {cst.total_spent()}")
+        print(f"{cst.id}. {cst.name} | {cst.phone} | orders: {len(cst.orders)} | spent: Ksh {cst.total_spent()}")
 
 
 def update_customer():
@@ -46,7 +46,7 @@ def update_customer():
             save()
         except ValueError as error:
             customer.name, customer.phone = old_name, old_phone
-            print("  Invalid:", error)
+            print("Invalid:", error)
 
 
 def add_product():
@@ -55,7 +55,7 @@ def add_product():
         ask_number("Price: ", float), ask_number("Stock: ")))
         save()
     except ValueError as error:
-        print("  Invalid:", error)
+        print("Invalid:", error)
 
 
 def view_products():
@@ -78,10 +78,10 @@ def create_order():
                 try:
                     order.add_item(product, ask_number("Quantity: "))
                 except ValueError as error:
-                    print("  Invalid:", error)
+                    print("Invalid:", error)
         if len(order.items) == 0:
             customer.orders.remove(order)
-            print("  Order cancelled")
+            print("Order cancelled")
         else:
             orders.append(order)
             save()
@@ -117,4 +117,4 @@ def run():
         elif choice in MENU:
             MENU[choice][1]()
         else:
-            print("  Invalid choice")
+            print("Invalid choice")
