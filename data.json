@@ -7,8 +7,13 @@
     },
     {
       "id": 2,
-      "name": "Winnie",
-      "phone": "0700000000"
+      "name": "Landry",
+      "phone": "0702002376"
+    },
+    {
+      "id": 3,
+      "name": "Charles",
+      "phone": "0115511111"
     }
   ],
   "products": [
@@ -17,6 +22,12 @@
       "name": "Sweets",
       "price": 10.0,
       "stock": 5
+    },
+    {
+      "id": 2,
+      "name": "Bread",
+      "price": 100.0,
+      "stock": 20
     }
   ],
   "orders": [

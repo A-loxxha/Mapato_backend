@@ -19,8 +19,7 @@ def find(items, item_id):
         for item in items:
                 if item.id ==item_id:
                     return item
-                else:
-                    print("Not Found")
+                print("Not Found")
 
 def add_customer():
     try:
@@ -59,8 +58,8 @@ def add_product():
 
 
 def view_products():
-    for p in products:
-        print(f"{p.id}. {p.name}|Ksh{p.price}|stock:{p.stock}")
+    for product in products:
+        print(f"{product.id}. {product.name}|Ksh{product.price}|stock:{product.stock}")
 
 
 def create_order():
